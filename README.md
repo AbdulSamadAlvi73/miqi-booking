@@ -1,59 +1,312 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# MIQI Huiswerkbegeleiding - Booking Prototype
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A small working booking prototype for MIQI Huiswerkbegeleiding, built as part of the Senior Full-Stack Developer assessment.
 
-## About Laravel
+## Overview
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The prototype demonstrates the complete tutoring booking flow:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1. Select a tutoring service
+2. Select school level, year and subject
+3. Select an available date and time slot
+4. Enter parent and student details
+5. Review booking and price
+6. Complete a simulated test payment
+7. View booking confirmation
+8. Simulate a confirmation email
+9. Add the booking to Google Calendar
+10. Download an Apple Calendar-compatible `.ics` file
+11. Prevent duplicate bookings
+12. View bookings through a simple administrator page
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Technology Stack
 
-## Learning Laravel
+- Laravel 12
+- PHP 8.2+
+- MySQL
+- Blade
+- Bootstrap
+- JavaScript
+- Eloquent ORM
+- PHPUnit
+- Git
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Architecture
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+The application follows a simple server-rendered Laravel architecture:
 
-## Laravel Sponsors
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Browser
+   |
+   v
+Laravel Blade UI
+   |
+   v
+Controllers
+   |
+   v
+Application Services
+   |
+   +---- BookingService
+   |
+   +---- PaymentService
+   |
+   +---- CalendarService
+   |
+   v
+Eloquent Models
+   |
+   v
+MySQL
+Main responsibilities
 
-### Premium Partners
+Controllers
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Handle HTTP requests
+Validate incoming data
+Coordinate application services
+Return views or responses
 
-## Contributing
+BookingService
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Creates bookings
+Checks slot availability
+Uses a database transaction
+Prevents duplicate slot bookings
 
-## Code of Conduct
+PaymentService
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Simulates successful or failed payments
+Stores payment status
+Updates booking status
 
-## Security Vulnerabilities
+CalendarService
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Generates a Google Calendar URL
+Generates downloadable .ics calendar content
 
-## License
+MySQL
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Stores services, school levels, subjects, slots, bookings and payments
+Booking Flow
+Service Selection
+       |
+       v
+School / Subject Selection
+       |
+       v
+Date & Time Slot
+       |
+       v
+Parent & Student Details
+       |
+       v
+Booking Review
+       |
+       v
+Simulated Payment
+       |
+       v
+Booking Confirmation
+       |
+       +---- Simulated Email
+       |
+       +---- Google Calendar
+       |
+       +---- .ics Download
+Setup Instructions
+Requirements
+PHP 8.2+
+Composer
+Node.js and npm
+MySQL
+Laravel 12 compatible environment
+Installation
+
+Clone the repository and enter the project directory:
+
+git clone <repository-url>
+cd miqi-booking
+
+Install PHP dependencies:
+
+composer install
+
+Install frontend dependencies:
+
+npm install
+
+Create the environment file:
+
+cp .env.example .env
+
+Generate the Laravel application key:
+
+php artisan key:generate
+
+Configure the MySQL database in .env:
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=miqi_booking
+DB_USERNAME=root
+DB_PASSWORD=
+
+Create the database and run migrations:
+
+php artisan migrate
+
+Seed the fictitious demo data:
+
+php artisan db:seed
+
+Build frontend assets:
+
+npm run build
+
+Start the development server:
+
+php artisan serve
+
+Open:
+
+http://127.0.0.1:8000
+Administrator View
+
+The prototype includes a simple administrator booking overview:
+
+/admin/bookings
+
+Authentication and role-based access control are intentionally omitted because the assessment only requires a simple administrator view.
+
+In a production system, this route would be protected using authentication and authorization.
+
+Automated Tests
+
+The project includes feature tests covering the main booking functionality.
+
+Run:
+
+php artisan test
+
+Current test coverage includes:
+
+Booking page loads successfully
+Available slots are returned
+Booking can be created
+Duplicate bookings for the same slot are prevented
+
+All current tests pass.
+
+Data Validation
+
+Booking input is validated server-side using Laravel validation rules.
+
+Validated fields include:
+
+Service
+School level
+Subject
+Slot
+Parent name
+Parent email
+Parent phone
+Student name
+Student year
+
+The backend does not rely only on frontend validation.
+
+Duplicate Booking Prevention
+
+Each slot has a capacity of one in the prototype.
+
+Duplicate booking prevention is implemented at multiple levels:
+
+The booking service checks whether the slot is already booked.
+The booking operation uses a database transaction with row locking.
+The database contains a unique constraint on slot_id.
+Automated tests verify duplicate booking prevention.
+
+This approach helps prevent race-condition-related double bookings.
+
+Simulated Integrations
+Payment
+
+Payment is simulated for the assessment.
+
+The prototype records:
+
+Payment amount
+Payment status
+Test transaction reference
+Payment timestamp
+
+No real payment provider is connected.
+
+Email
+
+The confirmation email is simulated.
+
+The confirmation page displays the recipient email and simulated email status.
+
+No external email provider is required.
+
+Google Calendar
+
+The prototype generates a Google Calendar event URL containing the booking information.
+
+A production implementation could use the Google Calendar API if required.
+
+Apple Calendar
+
+The prototype generates a standard .ics calendar file containing the booking event.
+
+The file can be imported into Apple Calendar and other calendar applications supporting the iCalendar format.
+
+Security Considerations
+Server-side validation is used for booking input.
+Laravel CSRF protection is enabled for POST requests.
+Database transactions are used for booking/payment operations.
+Duplicate slot bookings are prevented.
+No API keys or production secrets are required.
+Only fictitious assessment data is used.
+Limitations
+
+This is an assessment prototype rather than a production booking platform.
+
+Current limitations include:
+
+Payment is simulated.
+Email sending is simulated.
+Google Calendar integration uses a generated event URL rather than OAuth/API integration.
+No real Apple Calendar API integration is implemented; an .ics file is generated instead.
+Administrator authentication is not implemented.
+No customer account system is included.
+Slot availability uses a simple one-booking-per-slot model.
+No production email/payment/calendar credentials are required.
+Next Steps for Production
+
+If this prototype were developed into a production system, the next steps would include:
+
+Add authentication and role-based authorization.
+Integrate a real payment provider.
+Add transactional email delivery.
+Add Google Calendar OAuth/API integration if required.
+Add tutor availability and scheduling management.
+Add booking cancellation and rescheduling.
+Add timezone-aware scheduling.
+Add stronger concurrency and availability handling for larger scale.
+Add audit logs and monitoring.
+Add CI/CD with automated tests.
+Add production deployment and environment configuration.
+Add comprehensive unit, feature and integration test coverage.
+AI Usage Statement
+
+ChatGPT was used for assistance with project structure and testing.
+
+Assessment Notes
+
+This project intentionally uses fictitious data and simulated external services in accordance with the assessment requirements.
+
+No production API keys, payment credentials or private secrets are required.

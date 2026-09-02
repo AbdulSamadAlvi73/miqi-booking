@@ -43,7 +43,7 @@
                 </span>
             </p>
 
-            {{-- <div class="alert alert-info mt-3">
+            <div class="alert alert-info mt-3">
                 <strong>Simulated Confirmation Email</strong>
             
                 <p class="mb-1 mt-2">
@@ -57,11 +57,11 @@
                 <p class="mb-0">
                     Subject: Your MIQI Tutoring Booking is Confirmed
                 </p>
-            </div> --}}
-            <p>
+            </div>
+            {{-- <p>
                 <strong>Confirmation Email:</strong>
                 <span class="badge bg-success">SIMULATED / SENT</span>
-            </p>
+            </p> --}}
 
             <div class="d-grid gap-2 mt-4">
 

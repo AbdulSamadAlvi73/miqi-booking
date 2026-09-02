@@ -11,12 +11,14 @@ class CalendarService
     {
         $booking->loadMissing('service', 'slot', 'subject');
 
-        $start = Carbon::parse(
-            $booking->slot->date . ' ' . $booking->slot->start_time
+        $start = Carbon::createFromFormat(
+            'Y-m-d H:i:s',
+            $booking->slot->date->format('Y-m-d') . ' ' . $booking->slot->start_time
         );
 
-        $end = Carbon::parse(
-            $booking->slot->date . ' ' . $booking->slot->end_time
+        $end = Carbon::createFromFormat(
+            'Y-m-d H:i:s',
+            $booking->slot->date->format('Y-m-d') . ' ' . $booking->slot->end_time
         );
 
         $params = http_build_query([
@@ -33,12 +35,14 @@ class CalendarService
     {
         $booking->loadMissing('service', 'slot', 'subject');
 
-        $start = Carbon::parse(
-            $booking->slot->date . ' ' . $booking->slot->start_time
+        $start = Carbon::createFromFormat(
+            'Y-m-d H:i:s',
+            $booking->slot->date->format('Y-m-d') . ' ' . $booking->slot->start_time
         );
 
-        $end = Carbon::parse(
-            $booking->slot->date . ' ' . $booking->slot->end_time
+        $end = Carbon::createFromFormat(
+            'Y-m-d H:i:s',
+            $booking->slot->date->format('Y-m-d') . ' ' . $booking->slot->end_time
         );
 
         return implode("\r\n", [

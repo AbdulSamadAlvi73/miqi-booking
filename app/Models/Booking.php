@@ -3,8 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Booking extends Model
 {
@@ -24,31 +22,27 @@ class Booking extends Model
         'email_status',
     ];
 
-    protected $casts = [
-        'price' => 'decimal:2',
-    ];
-
-    public function service(): BelongsTo
+    public function service()
     {
         return $this->belongsTo(Service::class);
     }
 
-    public function schoolLevel(): BelongsTo
+    public function schoolLevel()
     {
         return $this->belongsTo(SchoolLevel::class);
     }
 
-    public function subject(): BelongsTo
+    public function subject()
     {
         return $this->belongsTo(Subject::class);
     }
 
-    public function slot(): BelongsTo
+    public function slot()
     {
         return $this->belongsTo(Slot::class);
     }
 
-    public function payment(): HasOne
+    public function payment()
     {
         return $this->hasOne(Payment::class);
     }

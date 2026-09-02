@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Slot extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'date',
         'start_time',
@@ -14,13 +16,17 @@ class Slot extends Model
         'capacity',
     ];
 
-    public function booking(): HasOne
+    protected $casts = [
+        'date' => 'date',
+    ];
+
+    public function booking()
     {
         return $this->hasOne(Booking::class);
     }
 
     public function isAvailable(): bool
     {
-        return !$this->booking()->exists();
+        return $this->booking()->doesntExist();
     }
 }

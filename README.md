@@ -125,7 +125,7 @@ Installation
 
 Clone the repository and enter the project directory:
 
-git clone <repository-url>
+git clone https://github.com/AbdulSamadAlvi73/miqi-booking.git
 cd miqi-booking
 
 Install PHP dependencies:

@@ -29,26 +29,6 @@ A working booking prototype for MIQI Huiswerkbegeleiding, a homework tutoring se
 
 Payment and the confirmation email are simulated, and all demo data is made up, so no keys or accounts are needed to run it.
 
-## Getting started
-
-You need PHP 8.2 or newer, Composer, Node.js and MySQL.
-
-```bash
-git clone https://github.com/AbdulSamadAlvi73/miqi-booking.git
-cd miqi-booking
-composer install
-npm install
-cp .env.example .env          # then set your MySQL details in .env
-php artisan key:generate
-php artisan migrate --seed    # create the tables and load the demo data
-npm run build
-php artisan serve
-```
-
-Open [127.0.0.1:8000](http://127.0.0.1:8000) to make a booking.
-
-Run the tests with `php artisan test`.
-
 ---
 
 <div align="center">

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="MIQI Booking logo">
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#0d6efd"/>
+  <rect x="56" y="70" width="144" height="130" rx="20" fill="#ffffff"/>
+  <path d="M56 112V90a20 20 0 0 1 20-20h104a20 20 0 0 1 20 20v22z" fill="#cfe2ff"/>
+  <g fill="#052c65">
+    <rect x="88" y="52" width="14" height="38" rx="7"/>
+    <rect x="154" y="52" width="14" height="38" rx="7"/>
+  </g>
+  <g fill="#9ec5fe">
+    <rect x="76" y="126" width="22" height="20" rx="5"/>
+    <rect x="108" y="126" width="22" height="20" rx="5"/>
+    <rect x="140" y="126" width="22" height="20" rx="5"/>
+    <rect x="76" y="158" width="22" height="20" rx="5"/>
+  </g>
+  <rect x="108" y="158" width="22" height="20" rx="5" fill="#0d6efd"/>
+  <circle cx="190" cy="190" r="40" fill="#0d6efd"/>
+  <circle cx="190" cy="190" r="31" fill="#198754"/>
+  <path d="M176 191l10 10 19-21" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
